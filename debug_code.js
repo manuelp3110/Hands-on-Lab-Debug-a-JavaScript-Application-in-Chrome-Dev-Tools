@@ -1,31 +1,40 @@
-	
-	function performOperation() {
-	// Get user input from input fields
-	let num1 = parseInt(document.getElementById('input1').value);
-	let num2 = parseInt(document.getElementById('input2').value);
-	// Check if inputs are valid numbers
-	if (!isNaN(num1) && !isNaN(num2)) {
-	// Perform the operation
-					let result = multiply(num1, num2);
+function performOperation() {
+  let num1 = parseInt(document.getElementById('input1').value);
+  let num2 = parseInt(document.getElementById('input2').value);
 
-					// Display the result
-					displayResult(result);
-				} else {
-					displayResult('Please enter valid numbers');
-				}
-			}
+  if (!isNaN(num1) && !isNaN(num2)) {
+    let addResult = add(num1, num2);
+    let multiplyResult = multiply(num1, num2);
+    let divideResult = divide(num1, num2);
 
-			function multiply(a, b) {
-				// Introduce a debugger statement to pause execution
-				debugger;
+    displayResult(addResult, multiplyResult, divideResult);
+  } else {
+    displayResult('Please enter valid numbers');
+  }
+}
 
-				// Multiply the numbers
-				return a * b;
-			}
+function add(a, b) {
+  debugger;
+  return a + b;
+}
 
-			function displayResult(result) {
-				// Display the result in the paragraph element
-				const resultElement = document.getElementById('result');
-				resultElement.textContent = `The result is: ${result}`;
-			}
-		
+function multiply(a, b) {
+  debugger;
+  return a * b;
+}
+
+function divide(a, b) {
+  debugger;
+  if (b === 0) return 'Cannot divide by zero';
+  return a / b;
+}
+
+function displayResult(add, multiply, divide) {
+  // Try assigning a character value
+  let charValue = 'A';
+  debugger; // observe charValue here in browser devtools
+
+  const resultElement = document.getElementById('result');
+  resultElement.textContent = 
+    `Addition: ${add} | Multiplication: ${multiply} | Division: ${divide} | Char: ${charValue}`;
+}
